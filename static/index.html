@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Quote Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav>
+        <h2>InsuranceApp</h2>
+        <ul>
+            <li><a href="#" id="nav-predict" class="active">Get Quote</a></li>
+            <li><a href="#" id="nav-stats">Dataset Stats</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- VIEW 1: Prediction Form -->
+        <section id="view-predict" class="view active">
+            <h1>Predict Insurance Charges</h1>
+            <form id="prediction-form">
+                <div class="grid">
+                    <label>Age: <input type="number" id="age" min="1" max="150" value="1" required></label>
+                    <label>BMI: <input type="number" min="1" max="100" value="1" step="0.1" id="bmi" required></label>
+                    <label>Children: <input type="number" id="children" min="0" max="20" value="0" required></label>
+                    
+                    <label>Gender: 
+                        <select id="gender" required>
+                            <option value="" disabled selected hidden>Select a gender</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </label>
+                    
+                    <label>Smoker: 
+                        <select id="smoker">
+                            <option value="" disabled selected hidden>Do you smoke</option>
+                            <option value="0">Yes</option>
+                            <option value="1">No</option>
+                        </select>
+                    </label>
+
+                    <label>Exercise Frequency:
+                         <select id="exercise_frequency" required>
+                            <option value="" disabled selected hidden>How often do you workout?</option>
+                            <option value="0">Never</option>
+                            <option value="1">Rarely</option>
+                            <option value="2">Occasionally</option>
+                            <option value="3">Frequently</option>
+                        </select>
+                    </label>
+
+                    <label>Coverage Level:
+                         <select id="coverage_level" required>
+                            <option value="" disabled selected hidden>select your coverege level</option>
+                            <option value="0">Basic</option>
+                            <option value="1">Standard</option>
+                            <option value="2">Premium</option>
+                        </select>
+                    </label>
+                    
+                    <label>Region:
+                        <select id="region" required>
+                            <option value="" disabled selected hidden>select your general location</option>
+                            <option value="northeast">Northeast</option>
+                            <option value="northwest">Northwest</option>
+                            <option value="southeast">Southeast</option>
+                            <option value="southwest">Southwest</option>
+                        </select>
+                    </label>
+                    
+                    <label>Occupation:
+                        <select id="occupation" required>
+                            <option value="" disabled selected hidden>what do you do?</option>                            
+                            <option value="student">Student</option>
+                            <option value="unemployed">Unemployed</option>
+                            <option value="white_collar">White Collar</option>
+                            <option value="other">Other/Blue Collar</option>                            
+                        </select>
+                    </label>
+                </div>
+
+                <h3>Medical History</h3>
+                <div class="checkbox-grid">
+                    <label><input type="checkbox" id="mh_diabetes"> Diabetes</label>
+                    <label><input type="checkbox" id="mh_heart"> Heart Disease</label>
+                    <label><input type="checkbox" id="mh_hbp"> High Blood Pressure</label>
+                    <label><input type="checkbox" id="mh_none"> None</label>                    
+                </div>
+
+                <h3>Family Medical History</h3>
+                <div class="checkbox-grid">
+                    <label><input type="checkbox" id="fmh_diabetes"> Diabetes</label>
+                    <label><input type="checkbox" id="fmh_heart"> Heart Disease</label>
+                    <label><input type="checkbox" id="fmh_hbp"> High Blood Pressure</label>
+                    <label><input type="checkbox" id="mh_none"> None</label>
+                </div>
+
+                <button type="submit">Calculate Quote</button>
+            </form>
+            
+            <div id="result-container" class="hidden">
+                <h2>Estimated Charges: $<span id="quote-value">0.00</span></h2>
+
+                <div id="visualization-container" class="hidden" style="margin-top: 2rem;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                        <div style="flex: 1; min-width: 300px;">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                        <div style="flex: 1; min-width: 300px;">
+                            <canvas id="riskRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- VIEW 2: Statistics -->
+        <section id="view-stats" class="view hidden">
+            <h1>Dataset Overview</h1>
+            <div id="stats-container" class="stats-card">
+                <p>Loading statistics...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
